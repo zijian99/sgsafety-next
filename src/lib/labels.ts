@@ -77,18 +77,18 @@ export const AED_STATUS_STYLES: Record<AedStatus, { label: string; badge: string
 export const ALERT_SEVERITY_STYLES: Record<AlertSeverity, { label: string; badge: string; border: string }> = {
   urgent: {
     label: 'Urgent',
-    badge: 'bg-rose-600 text-white',
-    border: 'border-rose-200 bg-rose-50/70',
+    badge: 'bg-[#FF3B6B] text-white',
+    border: 'border-rose-200 bg-rose-50/75',
   },
   warning: {
     label: 'Warning',
-    badge: 'bg-amber-600 text-white',
-    border: 'border-amber-200 bg-amber-50/70',
+    badge: 'bg-amber-500 text-white',
+    border: 'border-amber-200 bg-amber-50/75',
   },
   advisory: {
     label: 'Advisory',
-    badge: 'bg-harbor-700 text-white',
-    border: 'border-harbor-200 bg-harbor-50/60',
+    badge: 'bg-miku-500 text-white',
+    border: 'border-miku-200 bg-miku-50/80',
   },
 };
 

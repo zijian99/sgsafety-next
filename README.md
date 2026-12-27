@@ -10,7 +10,7 @@ Re-engineered from the ground up out of the legacy NTU CZ2006 prototype into a d
 
 ## Screenshots
 
-### 1. Landing Page & Live Community Advisories
+### 1. App Download Landing Page & Interactive Mobile Preview
 ![Home Page](docs/screenshots/01-home.png)
 
 ### 2. Interactive Singapore AED Map (`data.gov.sg` Live Feed + Verified Registry)

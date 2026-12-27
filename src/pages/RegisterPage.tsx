@@ -236,7 +236,7 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-harbor-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-harbor-800 disabled:opacity-60"
+              className="btn-miku w-full px-5 py-3 text-sm disabled:opacity-60"
             >
               {submitting ? 'Creating Account…' : 'Create Account'}
             </button>

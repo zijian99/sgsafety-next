@@ -113,7 +113,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => handleAutoFill('responder')}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-harbor-700 px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800"
+                  className="btn-miku px-3.5 py-2.5 text-sm"
                 >
                   <Radio className="h-4 w-4" />
                   Auto-fill Responder Demo
@@ -183,7 +183,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-harbor-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-harbor-800 disabled:opacity-60"
+              className="btn-miku w-full px-5 py-3 text-sm disabled:opacity-60"
             >
               {submitting ? 'Signing In…' : 'Sign In'}
             </button>

@@ -25,7 +25,7 @@ const SG_CENTER: [number, number] = [1.3521, 103.8198];
 
 function createPinIcon(color: string, selected: boolean, kind: MapMarkerItem['kind']): L.DivIcon {
   const size = selected ? 34 : kind === 'user' || kind === 'pick' ? 30 : 24;
-  const ring = selected ? 'box-shadow:0 0 0 5px rgba(2,132,199,0.28);' : 'box-shadow:0 3px 8px rgba(15,23,42,0.28);';
+  const ring = selected ? 'box-shadow:0 0 0 5px rgba(34,199,219,0.34);' : 'box-shadow:0 3px 8px rgba(15,23,42,0.24);';
   const symbol =
     kind === 'user'
       ? '<circle cx="12" cy="12" r="4.5" fill="#ffffff"/>'

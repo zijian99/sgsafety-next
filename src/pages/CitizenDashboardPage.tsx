@@ -84,10 +84,7 @@ export function CitizenDashboardPage() {
               AI Safety Co-Pilot whenever you spot an AED issue or public safety hazard.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to="/citizen/report"
-                className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800"
-              >
+              <Link to="/citizen/report" className="btn-miku px-4 py-2.5 text-sm">
                 <PlusCircle className="h-4 w-4" />
                 Report New Hazard (AI Co-Pilot)
               </Link>

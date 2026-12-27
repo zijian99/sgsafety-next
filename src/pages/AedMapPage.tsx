@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
   Clock,
@@ -33,6 +34,7 @@ const DEFAULT_REF = {
 export function AedMapPage() {
   const { demoVersion } = useAuth();
   const { pushToast } = useToast();
+  const [searchParams] = useSearchParams();
 
   const [aeds, setAeds] = useState<AedUnit[]>([]);
   const [loading, setLoading] = useState(true);
@@ -43,7 +45,7 @@ export function AedMapPage() {
   const [mapCenter, setMapCenter] = useState<[number, number]>([DEFAULT_REF.lat, DEFAULT_REF.lng]);
   const [mapZoom, setMapZoom] = useState(13);
 
-  const [postalInput, setPostalInput] = useState('');
+  const [postalInput, setPostalInput] = useState(() => searchParams.get('postal') ?? '');
   const [searchingPostal, setSearchingPostal] = useState(false);
   const [locatingGps, setLocatingGps] = useState(false);
 
@@ -78,6 +80,23 @@ export function AedMapPage() {
   useEffect(() => {
     void loadAeds();
   }, [demoVersion]);
+
+  useEffect(() => {
+    const initialPostal = (searchParams.get('postal') ?? '').replace(/\D/g, '');
+    if (!/^\d{6}$/.test(initialPostal)) return;
+    let active = true;
+    (async () => {
+      const result = await lookupSingaporePostalCode(initialPostal);
+      if (!active || !result) return;
+      setPostalInput(initialPostal);
+      setRefPoint({ label: result.label, lat: result.lat, lng: result.lng });
+      setMapCenter([result.lat, result.lng]);
+      setMapZoom(15);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [searchParams]);
 
   const rankedAeds = useMemo(() => {
     const q = queryText.trim().toLowerCase();
@@ -121,7 +140,7 @@ export function AedMapPage() {
       lat: refPoint.lat,
       lng: refPoint.lng,
       label: refPoint.label,
-      color: '#0284c7',
+      color: '#0eb2c9',
       kind: 'user',
     });
 
@@ -260,7 +279,7 @@ export function AedMapPage() {
             <button
               type="submit"
               disabled={searchingPostal}
-              className="rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800 disabled:opacity-60"
+              className="btn-miku px-4 py-2.5 text-sm disabled:opacity-60"
             >
               {searchingPostal ? 'Locating…' : 'Search'}
             </button>
@@ -292,10 +311,10 @@ export function AedMapPage() {
               type="button"
               onClick={() => setOnly24h((v) => !v)}
               aria-pressed={only24h}
-              className={`rounded-xl border px-3 py-2.5 text-sm font-medium ${
+              className={`rounded-xl border px-3 py-2.5 text-sm font-semibold ${
                 only24h
-                  ? 'border-harbor-600 bg-harbor-700 text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-miku-500 bg-miku-500 text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-miku-50'
               }`}
             >
               24h Only
@@ -384,7 +403,7 @@ export function AedMapPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-harbor-800"
+                  className="btn-miku px-4 py-2.5 text-sm"
                 >
                   Navigate via Google Maps
                   <ExternalLink className="h-4 w-4" />

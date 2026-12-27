@@ -80,15 +80,15 @@ const HOTLINES = [
     number: '995',
     agency: 'SCDF Emergency Ambulance & Fire',
     when: 'Unconsciousness, cardiac arrest, chest pain, stroke, severe bleeding, active fire, or trapped casualties.',
-    accent: 'border-rose-200 bg-rose-50/70',
-    btn: 'bg-rose-600 hover:bg-rose-700',
+    accent: 'border-rose-200 bg-rose-50/75',
+    btn: 'bg-[#FF3B6B] hover:bg-[#E11D48]',
   },
   {
     number: '999',
     agency: 'Singapore Police Force (SPF)',
     when: 'Immediate personal safety threat, violent crime, weapons, suspicious unattended threats, or emergency policing.',
-    accent: 'border-harbor-200 bg-harbor-50/70',
-    btn: 'bg-harbor-800 hover:bg-harbor-900',
+    accent: 'border-miku-200 bg-miku-50/75',
+    btn: 'bg-miku-500 hover:bg-miku-600',
   },
   {
     number: '1777',
@@ -120,10 +120,7 @@ export function GuidePage() {
           </p>
         </div>
 
-        <Link
-          to="/aed-map"
-          className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800"
-        >
+        <Link to="/aed-map" className="btn-miku px-4 py-2.5 text-sm">
           <MapPin className="h-4 w-4" />
           Open Nearest AED Map
         </Link>
@@ -168,9 +165,9 @@ export function GuidePage() {
         </div>
 
         {/* 步骤进度条 */}
-        <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-miku-100/80">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-harbor-700 to-harbor-400 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#5CE6F5] via-[#22C4D8] to-[#0EA5E9] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -186,10 +183,10 @@ export function GuidePage() {
                 onClick={() => setActiveIndex(idx)}
                 className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold ${
                   active
-                    ? 'border-harbor-600 bg-harbor-700 text-white shadow-xs'
+                    ? 'border-miku-500 bg-gradient-to-r from-[#22C4D8] to-[#0EA5C6] text-white shadow-sm'
                     : passed
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                      : 'border-miku-100 bg-miku-50/40 text-slate-600 hover:bg-miku-50'
                 }`}
               >
                 <span className="block opacity-80">{item.step}</span>
@@ -235,7 +232,7 @@ export function GuidePage() {
               type="button"
               disabled={activeIndex === CPR_STEPS.length - 1}
               onClick={() => setActiveIndex((i) => Math.min(CPR_STEPS.length - 1, i + 1))}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800 disabled:opacity-40"
+              className="btn-miku px-4 py-2.5 text-sm disabled:opacity-40"
             >
               Next Step
               <ArrowRight className="h-4 w-4" />

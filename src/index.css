@@ -1,19 +1,29 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-/* Civic Harbor 现代城市安全色板：深海岩蓝 #0B4F6C × 冰川青蓝 #0284C7 × 冷雾白画布 #F4F7FA */
+/* Hatsune Miku Luminous Aqua-Blue × Civic-Tech 专属色板（主亮水蓝 #24C8DC / #39D5E6 × 珊瑚红心电强调 #FF3B6B） */
 @theme {
-  --color-harbor-50: #f0f7fb;
-  --color-harbor-100: #dceef7;
-  --color-harbor-200: #b9ddef;
-  --color-harbor-300: #7ec2e4;
-  --color-harbor-400: #38a2d4;
-  --color-harbor-500: #0284c7;
-  --color-harbor-600: #0369a1;
-  --color-harbor-700: #0b4f6c;
-  --color-harbor-800: #0c4159;
-  --color-harbor-900: #0e3447;
-  --color-harbor-950: #082230;
+  --color-harbor-50: #edfdff;
+  --color-harbor-100: #d1f9fe;
+  --color-harbor-200: #a4f1fc;
+  --color-harbor-300: #6be4f7;
+  --color-harbor-400: #39d5e6;
+  --color-harbor-500: #22c4d8;
+  --color-harbor-600: #0faac0;
+  --color-harbor-700: #0c8fa6;
+  --color-harbor-800: #0f7287;
+  --color-harbor-900: #135466;
+  --color-harbor-950: #0b2c38;
+
+  --color-miku-50: #edfdff;
+  --color-miku-100: #cff8fc;
+  --color-miku-200: #9ff0f8;
+  --color-miku-300: #67e4f2;
+  --color-miku-400: #39d5e6;
+  --color-miku-500: #22c4d8;
+  --color-miku-600: #0ea5be;
+  --color-miku-700: #0b879e;
+  --color-miku-900: #0d3b49;
 }
 
 @keyframes page-enter {
@@ -60,6 +70,16 @@
   }
 }
 
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 @layer base {
   :root {
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,7 +98,7 @@
   }
 
   body {
-    @apply bg-[#F4F7FA] text-slate-900 antialiased selection:bg-harbor-100 selection:text-harbor-900;
+    @apply bg-[#F5FCFE] text-slate-900 antialiased selection:bg-miku-200 selection:text-miku-900;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
@@ -101,7 +121,9 @@
     color: #020617;
   }
 
-  html[data-contrast='high'] .card-surface {
+  html[data-contrast='high'] .card-surface,
+  html[data-contrast='high'] .card-interactive,
+  html[data-contrast='high'] .bento-panel {
     border-color: #0f172a !important;
     border-width: 2px !important;
     box-shadow: none !important;
@@ -149,13 +171,31 @@
   animation: msg-in 240ms var(--ease-smooth) both;
 }
 
+.animate-float-gentle {
+  animation: float-gentle 4.8s ease-in-out infinite;
+}
+
+/* 轻科技水蓝点阵底纹与通透玻璃卡片 */
+.bg-miku-grid {
+  background-image: radial-gradient(rgba(34, 196, 216, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.btn-miku {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1CC2D6] to-[#0EA5C6] font-semibold text-white shadow-[0_8px_22px_-8px_rgba(14,165,198,0.65)] hover:from-[#17B3C7] hover:to-[#0C95B4] hover:shadow-[0_12px_26px_-8px_rgba(14,165,198,0.8)];
+}
+
 .card-surface {
-  @apply rounded-2xl border border-slate-200/85 bg-white shadow-[0_1px_2px_rgba(11,79,108,0.04),0_8px_24px_-12px_rgba(11,79,108,0.08)];
+  @apply rounded-2xl border border-miku-200/70 bg-white/95 shadow-[0_2px_10px_-4px_rgba(14,165,190,0.08),0_12px_32px_-18px_rgba(14,165,190,0.14)];
 }
 
 .card-interactive {
-  @apply rounded-2xl border border-slate-200/85 bg-white shadow-[0_1px_2px_rgba(11,79,108,0.04),0_8px_24px_-12px_rgba(11,79,108,0.08)] hover:-translate-y-0.5 hover:border-harbor-300 hover:shadow-[0_12px_28px_-12px_rgba(11,79,108,0.16)];
+  @apply rounded-2xl border border-miku-200/70 bg-white/95 shadow-[0_2px_10px_-4px_rgba(14,165,190,0.08),0_12px_32px_-18px_rgba(14,165,190,0.14)] hover:-translate-y-0.5 hover:border-miku-400 hover:shadow-[0_16px_34px_-14px_rgba(34,196,216,0.28)];
   transition: transform 220ms var(--ease-smooth), box-shadow 220ms var(--ease-smooth), border-color 220ms var(--ease-smooth);
+}
+
+.bento-panel {
+  @apply relative overflow-hidden rounded-3xl border border-miku-200/75 bg-white/95 shadow-[0_4px_24px_-12px_rgba(14,165,190,0.16)];
 }
 
 .leaflet-container {

@@ -77,10 +77,7 @@ export function AboutPage() {
               Singapore.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to="/aed-map"
-                className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800"
-              >
+              <Link to="/aed-map" className="btn-miku px-4 py-2.5 text-sm">
                 Explore AED Map
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -150,10 +147,7 @@ export function AboutPage() {
               <strong>999 (SPF)</strong> immediately.
             </p>
           </div>
-          <Link
-            to="/guide"
-            className="inline-flex items-center gap-2 rounded-xl bg-harbor-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-900"
-          >
+          <Link to="/guide" className="btn-miku px-4 py-2.5 text-sm">
             Read Emergency Playbook
             <ArrowRight className="h-4 w-4" />
           </Link>

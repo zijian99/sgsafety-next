@@ -183,7 +183,7 @@ export function CitizenReportPage() {
           ? '#e11d48'
           : inc.severity === 'high'
             ? '#d97706'
-            : '#0b4f6c',
+            : '#0eb2c9',
       kind: 'incident',
     }));
 
@@ -192,7 +192,7 @@ export function CitizenReportPage() {
       lat: coords.lat,
       lng: coords.lng,
       label: `Selected Report Pin (${coords.lat}, ${coords.lng})`,
-      color: '#0284c7',
+      color: '#22c7db',
       selected: true,
       kind: 'pick',
     });
@@ -203,7 +203,7 @@ export function CitizenReportPage() {
   return (
     <div className="mx-auto max-w-[1600px] space-y-8 px-5 py-8 sm:px-8 lg:px-12">
       {/* AI 安全副驾驶快速描述栏 */}
-      <section className="rounded-3xl border border-harbor-200 bg-gradient-to-br from-harbor-50/90 via-white to-sky-50/70 p-6 shadow-xs sm:p-8">
+      <section className="bg-miku-grid rounded-3xl border border-miku-200 bg-gradient-to-br from-[#E6FAFD] via-white to-[#ECFCFE] p-6 shadow-xs sm:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-9">
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-harbor-800 ring-1 ring-harbor-200">
@@ -232,7 +232,7 @@ export function CitizenReportPage() {
                 type="button"
                 disabled={analyzing}
                 onClick={() => void handleAnalyze()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-harbor-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-harbor-800 disabled:opacity-60"
+                className="btn-miku px-5 py-3 text-sm disabled:opacity-60"
               >
                 <Sparkles className="h-4 w-4" />
                 {analyzing ? 'Analysing…' : 'Analyse & Auto-Fill'}
@@ -292,7 +292,7 @@ export function CitizenReportPage() {
               {aiResult.redFlagEmergency && aiResult.emergencyNumber !== 'none' ? (
                 <a
                   href={`tel:${aiResult.emergencyNumber}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-rose-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF3B6B] px-5 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-[#E11D48]"
                 >
                   <PhoneCall className="h-4 w-4" />
                   CALL {aiResult.emergencyNumber} NOW
@@ -445,7 +445,7 @@ export function CitizenReportPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-harbor-800 disabled:opacity-60"
+              className="btn-miku px-5 py-2.5 text-sm disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               {submitting ? 'Submitting…' : 'Submit Safety Report'}

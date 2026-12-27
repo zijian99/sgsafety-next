@@ -412,10 +412,10 @@ export function ResponderWorkbenchPage() {
                   key={st}
                   type="button"
                   onClick={() => setStatusFilter(st)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold capitalize ${
+                  className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${
                     statusFilter === st
-                      ? 'bg-harbor-700 text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-miku-500 text-white shadow-2xs'
+                      : 'bg-miku-50/70 text-slate-600 hover:bg-miku-100'
                   }`}
                 >
                   {st}
@@ -475,11 +475,11 @@ export function ResponderWorkbenchPage() {
         {/* 右侧宽敞工作区（4 个独立 Tab + 滑动胶囊指示条） */}
         <section className="card-surface flex flex-col overflow-hidden lg:col-span-8">
           {/* 滑动胶囊 Tab 导航 */}
-          <div className="border-b border-slate-100 bg-slate-50/70 p-3 sm:p-4">
-            <div className="relative grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-200/70 p-1 sm:grid-cols-4">
+          <div className="border-b border-miku-100 bg-miku-50/55 p-3 sm:p-4">
+            <div className="relative grid grid-cols-2 gap-1.5 rounded-2xl bg-miku-100/80 p-1 sm:grid-cols-4">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1 bottom-1 hidden rounded-xl bg-white shadow-xs transition-all duration-200 sm:block"
+                className="pointer-events-none absolute top-1 bottom-1 hidden rounded-xl bg-white shadow-sm ring-1 ring-miku-200/80 transition-all duration-200 sm:block"
                 style={{
                   width: 'calc(25% - 6px)',
                   left: `calc(${activeTabIndex * 25}% + 3px)`,
@@ -546,7 +546,7 @@ export function ResponderWorkbenchPage() {
                         type="button"
                         disabled={generatingBrief}
                         onClick={() => void handleGenerateBrief()}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-harbor-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800 disabled:opacity-60"
+                        className="btn-miku px-4 py-2.5 text-sm disabled:opacity-60"
                       >
                         <Sparkles className="h-4 w-4" />
                         {generatingBrief ? 'Generating…' : 'AI Dispatch Brief'}
@@ -717,7 +717,7 @@ export function ResponderWorkbenchPage() {
                       <button
                         type="submit"
                         disabled={savingDispatch}
-                        className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800 disabled:opacity-60"
+                        className="btn-miku px-5 py-2.5 text-sm disabled:opacity-60"
                       >
                         <Send className="h-4 w-4" />
                         {savingDispatch ? 'Updating…' : 'Save Dispatch Update'}
@@ -912,7 +912,7 @@ export function ResponderWorkbenchPage() {
                       <button
                         type="submit"
                         disabled={savingAed}
-                        className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800 disabled:opacity-60"
+                        className="btn-miku px-5 py-2.5 text-sm disabled:opacity-60"
                       >
                         <CheckCircle2 className="h-4 w-4" />
                         {savingAed ? 'Saving…' : 'Save AED Inspection'}
@@ -1033,7 +1033,7 @@ export function ResponderWorkbenchPage() {
                     <button
                       type="submit"
                       disabled={publishingAlert}
-                      className="inline-flex items-center gap-2 rounded-xl bg-harbor-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-harbor-800 disabled:opacity-60"
+                      className="btn-miku px-5 py-2.5 text-sm disabled:opacity-60"
                     >
                       <BellRing className="h-4 w-4" />
                       {publishingAlert ? 'Publishing…' : 'Publish Advisory'}

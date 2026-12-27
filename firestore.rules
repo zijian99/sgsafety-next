@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isResponder() {
+      return isSignedIn() && userDoc().data.role == 'responder';
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isResponder());
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.role in ['citizen', 'responder'];
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    match /incidents/{incidentId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.severity in ['critical', 'high', 'medium', 'low']
+        && request.resource.data.category in [
+          'aed_issue',
+          'fallen_tree',
+          'road_obstruction',
+          'flooding',
+          'fire_hazard',
+          'medical_alert'
+        ];
+      allow update: if isResponder()
+        || (
+          isSignedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmations', 'updatedAt'])
+        );
+      allow delete: if false;
+    }
+
+    match /aed_units/{aedId} {
+      allow read: if true;
+      allow create, update: if isResponder()
+        && request.resource.data.status in ['operational', 'needs_check', 'out_of_service'];
+      allow delete: if false;
+    }
+
+    match /alerts/{alertId} {
+      allow read: if true;
+      allow create, update: if isResponder()
+        && request.resource.data.severity in ['advisory', 'warning', 'urgent'];
+      allow delete: if false;
+    }
+  }
+}

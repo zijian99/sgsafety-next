@@ -122,16 +122,24 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          {/* 右侧克制操作组：995 速拨 + A11y 弹出菜单 + Demo Reset + 账号 */}
+          {/* 右侧克制操作组：995 应急指引 + A11y 弹出菜单 + Demo Reset + 账号 */}
           <div className="hidden items-center gap-2 md:flex">
-            <a
-              href="tel:995"
+            <button
+              type="button"
+              onClick={() => {
+                pushToast('Singapore Emergency Hotline: 995 (SCDF)', {
+                  description:
+                    'Web demo safety guard — no call is placed. In a real emergency, dial 995 on your phone.',
+                  tone: 'warning',
+                });
+                navigate('/guide');
+              }}
               className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-extrabold text-[#E11D48] hover:bg-rose-100"
-              title="Singapore SCDF Emergency Ambulance & Fire"
+              title="View 995 emergency guide (does not place a real call)"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               995
-            </a>
+            </button>
 
             {isDemoMode ? (
               <button
@@ -290,12 +298,21 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </NavLink>
               ))}
               <div className="mt-2 flex items-center gap-2 border-t border-slate-100 pt-3">
-                <a
-                  href="tel:995"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    pushToast('Singapore Emergency Hotline: 995 (SCDF)', {
+                      description:
+                        'Web demo safety guard — no call is placed. In a real emergency, dial 995 on your phone.',
+                      tone: 'warning',
+                    });
+                    navigate('/guide');
+                  }}
                   className="rounded-xl bg-rose-50 px-3.5 py-2 text-xs font-extrabold text-[#E11D48]"
                 >
-                  995 SCDF
-                </a>
+                  995 Guide
+                </button>
                 {user ? (
                   <button
                     type="button"

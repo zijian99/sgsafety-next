@@ -15,6 +15,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { useToast } from '@/contexts/ToastContext';
 import { ILLUSTRATIONS } from '@/lib/illustrations';
 
 const CORE_PILLARS = [
@@ -133,9 +134,18 @@ function StylizedQrGraphic() {
 }
 
 export function HomePage() {
+  const { pushToast } = useToast();
   const [activeMode, setActiveMode] = useState<'citizen' | 'responder'>('citizen');
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [downloadOpen, setDownloadOpen] = useState(false);
+
+  const showSafeHotlineNotice = (number: string, agency: string) => {
+    pushToast(`Singapore Hotline: ${number} (${agency})`, {
+      description:
+        'Demo safety guard — no real call was placed. Dial manually on your phone in a real emergency.',
+      tone: 'warning',
+    });
+  };
 
   const currentMode = ECOSYSTEM_MODES.find((m) => m.id === activeMode) ?? ECOSYSTEM_MODES[0];
 
@@ -429,20 +439,22 @@ export function HomePage() {
               </p>
             </div>
             <div className="mt-5 flex gap-3">
-              <a
-                href="tel:995"
+              <button
+                type="button"
+                onClick={() => showSafeHotlineNotice('995', 'SCDF Ambulance & Fire')}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF3B6B] py-3 text-sm font-extrabold text-white hover:bg-[#E11D48]"
               >
                 <PhoneCall className="h-4 w-4" />
                 995 SCDF
-              </a>
-              <a
-                href="tel:999"
+              </button>
+              <button
+                type="button"
+                onClick={() => showSafeHotlineNotice('999', 'Singapore Police Force')}
                 className="btn-miku flex-1 py-3 text-sm"
               >
                 <PhoneCall className="h-4 w-4" />
                 999 SPF
-              </a>
+              </button>
             </div>
           </div>
         </div>

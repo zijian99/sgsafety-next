@@ -290,13 +290,19 @@ export function CitizenReportPage() {
               </div>
 
               {aiResult.redFlagEmergency && aiResult.emergencyNumber !== 'none' ? (
-                <a
-                  href={`tel:${aiResult.emergencyNumber}`}
+                <button
+                  type="button"
+                  onClick={() =>
+                    pushToast(`Emergency Number: ${aiResult.emergencyNumber}`, {
+                      description: `Demo safety guard — no real call was placed. In a real emergency, dial ${aiResult.emergencyNumber} manually on your phone.`,
+                      tone: 'error',
+                    })
+                  }
                   className="inline-flex items-center gap-2 rounded-xl bg-[#FF3B6B] px-5 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-[#E11D48]"
                 >
                   <PhoneCall className="h-4 w-4" />
-                  CALL {aiResult.emergencyNumber} NOW
-                </a>
+                  DIAL {aiResult.emergencyNumber} ON PHONE
+                </button>
               ) : null}
             </div>
 

@@ -11,6 +11,7 @@ import {
   ShieldAlert,
   Zap,
 } from 'lucide-react';
+import { useToast } from '@/contexts/ToastContext';
 
 interface GuideStep {
   step: string;
@@ -99,6 +100,7 @@ const HOTLINES = [
 ];
 
 export function GuidePage() {
+  const { pushToast } = useToast();
   const [activeIndex, setActiveIndex] = useState(0);
   const current = CPR_STEPS[activeIndex] ?? CPR_STEPS[0]!;
   const progressPct = Math.round(((activeIndex + 1) / CPR_STEPS.length) * 100);
@@ -129,13 +131,20 @@ export function GuidePage() {
               <span className="text-3xl font-extrabold tracking-tight text-slate-950">
                 {h.number}
               </span>
-              <a
-                href={`tel:${h.number}`}
+              <button
+                type="button"
+                onClick={() =>
+                  pushToast(`Singapore Hotline: ${h.number} (${h.agency})`, {
+                    description:
+                      'Demo safety guard — no real call was placed. Dial manually on your phone in a real emergency.',
+                    tone: 'warning',
+                  })
+                }
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white ${h.btn}`}
               >
                 <PhoneCall className="h-3.5 w-3.5" />
-                Dial {h.number}
-              </a>
+                Hotline {h.number}
+              </button>
             </div>
             <h2 className="mt-3 text-base font-bold text-slate-900">{h.agency}</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{h.when}</p>

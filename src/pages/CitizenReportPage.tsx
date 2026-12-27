@@ -206,13 +206,13 @@ export function CitizenReportPage() {
       <section className="bg-miku-grid rounded-3xl border border-miku-200 bg-gradient-to-br from-[#E6FAFD] via-white to-[#ECFCFE] p-6 shadow-xs sm:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-9">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-harbor-800 ring-1 ring-harbor-200">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-              Citizen AI Safety Co-Pilot · Auto-Triage & 995/999 Guardrails
-            </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-harbor-950 sm:text-3xl">
-              Describe an emergency or safety hazard in one sentence
+            <h1 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+              Report a safety hazard
             </h1>
+            <p className="text-sm text-slate-600">
+              Describe what happened in one sentence — sgsafety AI flags 995/999 emergencies and
+              pre-fills the report.
+            </p>
 
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <input

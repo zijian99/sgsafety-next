@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Cpu,
   Database,
-  HeartPulse,
   MapPin,
   PhoneCall,
   Shield,
@@ -63,18 +62,13 @@ export function AboutPage() {
       <section className="card-surface overflow-hidden p-8 lg:p-12">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
-            <span className="inline-flex items-center gap-2 rounded-full bg-harbor-50 px-3 py-1 text-xs font-semibold text-harbor-700 ring-1 ring-harbor-200">
-              <HeartPulse className="h-3.5 w-3.5" />
-              About SG Safety Next
-            </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-harbor-950 sm:text-4xl">
-              From university prototype to production-grade Singapore civic safety platform
+            <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+              About sgsafety
             </h1>
             <p className="text-base leading-relaxed text-slate-600">
-              Originally inspired by NTU CZ2006 public safety coursework, SG Safety Next has been
+              Originally inspired by NTU CZ2006 public safety coursework, sgsafety has been
               re-engineered from the ground up with React 19, TypeScript, Tailwind CSS v4, Leaflet,
-              and a dual Citizen + Responder workflow designed for real-world resilience in
-              Singapore.
+              and a dual Citizen + Responder workflow built for real-world resilience in Singapore.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link to="/aed-map" className="btn-miku px-4 py-2.5 text-sm">

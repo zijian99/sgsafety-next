@@ -6,7 +6,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Flame,
-  HeartPulse,
   MapPin,
   PhoneCall,
   ShieldAlert,
@@ -108,21 +107,17 @@ export function GuidePage() {
     <div className="mx-auto max-w-[1600px] space-y-10 px-5 py-10 sm:px-8 lg:px-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 ring-1 ring-rose-200">
-            <HeartPulse className="h-3.5 w-3.5" />
-            Singapore First-Aid & Emergency Playbook
-          </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-harbor-950 sm:text-3xl">
-            Interactive CPR, AED & 995 Response Guide
+          <h1 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            CPR, AED & 995 Guide
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">
-            Aligned with Singapore Resuscitation and First Aid Council (SRFAC) D-R-S-C-AED sequence.
+          <p className="mt-1 text-sm text-slate-600">
+            SRFAC-aligned 5-step cardiac arrest walkthrough and Singapore emergency numbers.
           </p>
         </div>
 
         <Link to="/aed-map" className="btn-miku px-4 py-2.5 text-sm">
           <MapPin className="h-4 w-4" />
-          Open Nearest AED Map
+          Find Nearest AED
         </Link>
       </div>
 

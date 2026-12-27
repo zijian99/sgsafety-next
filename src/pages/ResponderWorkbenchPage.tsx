@@ -5,7 +5,6 @@ import {
   ClipboardList,
   HeartPulse,
   MapPin,
-  Radio,
   Search,
   Send,
   ShieldAlert,
@@ -354,33 +353,21 @@ export function ResponderWorkbenchPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-6 px-5 py-8 sm:px-8 lg:px-12">
-      {/* 顶部指挥台 KPI 状态条 */}
+      {/* 顶部精简标题栏 */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-harbor-50 px-3 py-1 text-xs font-semibold text-harbor-700 ring-1 ring-harbor-200">
-            <Radio className="h-3.5 w-3.5" />
-            Responder Operations & AED Maintenance Workbench
-          </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-harbor-950 sm:text-3xl">
-            Command Desk · {user?.displayName}
+          <h1 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            Responder Workbench
           </h1>
-          <p className="mt-0.5 text-sm text-slate-600">{user?.district}</p>
+          <p className="mt-0.5 text-sm text-slate-600">
+            {user?.displayName} · {user?.district}
+          </p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-2.5">
-            <p className="text-xs font-semibold text-amber-800">Open Queue</p>
-            <p className="text-xl font-extrabold text-amber-950">{openCount}</p>
-          </div>
-          <div className="rounded-2xl border border-harbor-200 bg-harbor-50/70 px-4 py-2.5">
-            <p className="text-xs font-semibold text-harbor-700">Dispatched</p>
-            <p className="text-xl font-extrabold text-harbor-950">{dispatchedCount}</p>
-          </div>
-          <div className="rounded-2xl border border-rose-200 bg-rose-50/70 px-4 py-2.5">
-            <p className="text-xs font-semibold text-rose-700">AEDs Flagged</p>
-            <p className="text-xl font-extrabold text-rose-950">{flaggedAedCount}</p>
-          </div>
-        </div>
+        <p className="text-xs font-semibold text-slate-500">
+          {openCount} Open · {dispatchedCount} Dispatched ·{' '}
+          <span className="text-[#E11D48]">{flaggedAedCount} AEDs Flagged</span>
+        </p>
       </div>
 
       {/* 宽屏双栏调度台：左侧队列 4 列 + 右侧 4 个宽敞独立 Tab 8 列 */}

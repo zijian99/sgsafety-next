@@ -5,7 +5,6 @@ import {
   Clock,
   Crosshair,
   ExternalLink,
-  HeartPulse,
   MapPin,
   RefreshCw,
   Search,
@@ -39,7 +38,6 @@ export function AedMapPage() {
   const [aeds, setAeds] = useState<AedUnit[]>([]);
   const [loading, setLoading] = useState(true);
   const [usedLiveApi, setUsedLiveApi] = useState(false);
-  const [liveCount, setLiveCount] = useState(0);
 
   const [refPoint, setRefPoint] = useState(DEFAULT_REF);
   const [mapCenter, setMapCenter] = useState<[number, number]>([DEFAULT_REF.lat, DEFAULT_REF.lng]);
@@ -62,7 +60,6 @@ export function AedMapPage() {
       const res = await fetchSingaporeAeds(overrides);
       setAeds(res.units);
       setUsedLiveApi(res.usedLiveApi);
-      setLiveCount(res.liveCount);
       if (res.units.length > 0) {
         setSelectedId((prev) => prev ?? res.units[0]?.id ?? null);
       }
@@ -223,15 +220,11 @@ export function AedMapPage() {
       {/* 顶部标题与数据源状态 */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-harbor-50 px-3 py-1 text-xs font-semibold text-harbor-700 ring-1 ring-harbor-200">
-            <HeartPulse className="h-3.5 w-3.5 text-rose-600" />
-            Interactive Singapore AED Locator
-          </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-harbor-950 sm:text-3xl">
-            Find the closest 24-hour AED near you
+          <h1 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            Singapore AED Map
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Active reference: <strong className="text-slate-900">{refPoint.label}</strong>
+            Ranked from <strong className="text-slate-900">{refPoint.label}</strong>
           </p>
         </div>
 
@@ -240,13 +233,13 @@ export function AedMapPage() {
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${
               usedLiveApi
                 ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'
-                : 'bg-sky-50 text-sky-800 ring-1 ring-sky-200'
+                : 'bg-miku-50 text-miku-800 ring-1 ring-miku-200'
             }`}
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
             {usedLiveApi
-              ? `Live data.gov.sg (+${liveCount}) + Verified Registry (${aeds.length} total)`
-              : `Verified SG Registry Fallback (${aeds.length} units)`}
+              ? `Live data.gov.sg + Verified (${aeds.length} units)`
+              : `Verified SG Registry (${aeds.length} units)`}
           </span>
           <button
             type="button"

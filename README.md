@@ -1,4 +1,4 @@
-# SG Safety Next — Singapore Public Safety & AED Response Platform
+# sgsafety — Singapore Public Safety & AED Response App & Web Companion
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzijian99%2Fsgsafety-next)
 
@@ -110,4 +110,4 @@ Add `GEMINI_API_KEY=your_server_key` to `.env.local` (without `VITE_` prefix) an
 
 ---
 
-> **Emergency Disclaimer**: SG Safety Next is an informational civic-tech application and does not replace official Singapore emergency dispatch services. In any life-threatening medical emergency, active fire, or security threat, always dial **995 (SCDF)** or **999 (SPF)** immediately.
+> **Emergency Disclaimer**: sgsafety is an informational civic-tech application and does not replace official Singapore emergency dispatch services. In any life-threatening medical emergency, active fire, or security threat, always dial **995 (SCDF)** or **999 (SPF)** immediately.

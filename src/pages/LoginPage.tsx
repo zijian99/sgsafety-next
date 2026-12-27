@@ -71,8 +71,8 @@ export function LoginPage() {
               <ShieldCheck className="h-3.5 w-3.5" />
               Dual-Role Safety Access
             </span>
-            <h1 className="mt-4 text-2xl font-extrabold text-harbor-950">
-              Sign in to SG Safety Next
+            <h1 className="mt-4 text-2xl font-black text-slate-950">
+              Sign in to sgsafety
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Report neighbourhood hazards as a Citizen Volunteer or manage live dispatches, AED
@@ -190,8 +190,8 @@ export function LoginPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-600">
-            New to SG Safety Next?{' '}
-            <Link to="/register" className="font-semibold text-harbor-700 hover:underline">
+            New to sgsafety?{' '}
+            <Link to="/register" className="font-semibold text-miku-600 hover:underline">
               Create an account
             </Link>
           </p>
